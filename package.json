@@ -1,0 +1,11 @@
+{
+  "name": "vladimir-yakovlev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Персональный сайт психолога Владимира Яковлева: заявки, отзывы, события, админка.",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "web-push": "^3.6.7"
+  }
+}
