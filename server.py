@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Владимир Яковлев — локальный сервер (порт PORT, по умолчанию 8791; PIN админки — ADMIN_PIN, по умолчанию 2026).
+# Владимир Яковлев — локальный сервер (порт PORT, по умолчанию 8791; PIN админки — только из ADMIN_PIN; без него админка отключена (503)).
 # Те же маршруты, что у Vercel-версии (lib/handler.js). Состояние: data/state.json.
 import json
 import os
@@ -17,7 +17,7 @@ except Exception:
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT, "data")
 STATE_FILE = os.path.join(DATA_DIR, "state.json")
-ADMIN_PIN = os.environ.get("ADMIN_PIN") or "2026"
+ADMIN_PIN = os.environ.get("ADMIN_PIN") or None
 PORT = int(os.environ.get("PORT", "8791"))
 LOCK = threading.Lock()
 
@@ -271,6 +271,8 @@ class H(BaseHTTPRequestHandler):
             return self.send_json(200, {"ok": True})
 
         if path.startswith("/api/admin/"):
+            if not ADMIN_PIN:
+                return self.send_json(503, {"error": "admin disabled: set ADMIN_PIN"})
             if self.headers.get("X-Admin-Pin") != ADMIN_PIN:
                 return self.send_json(401, {"error": "admin pin required"})
             if path == "/api/admin/session":
@@ -410,5 +412,5 @@ class H(BaseHTTPRequestHandler):
         return self.send_json(404, {"error": "not found"})
 
 if __name__ == "__main__":
-    print(f"Владимир Яковлев: http://localhost:{PORT}/  (админка /#admin, PIN из ADMIN_PIN или 2026)")
+    print(f"Владимир Яковлев: http://localhost:{PORT}/  (админка /#admin, PIN из ADMIN_PIN)")
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()
