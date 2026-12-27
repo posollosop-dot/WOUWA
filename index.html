@@ -224,7 +224,7 @@ h2 em{font-style:italic;color:var(--gold-soft)}
 .rev-card:hover{border-color:rgba(201,168,106,.5);transform:translateY(-3px)}
 .rev-card img{width:100%}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.chip{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:14px;transition:all .3s}
+.chip{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:14px;transition:color .25s var(--ease-out),border-color .25s var(--ease-out),background-color .25s var(--ease-out)}
 .chip:hover{color:var(--beige);border-color:rgba(201,168,106,.5)}
 .chip.on{background:var(--beige);color:#241b0d;border-color:var(--beige)}
 .empty-state{border:1px dashed rgba(231,215,180,.3);border-radius:20px;padding:44px 28px;text-align:center;color:var(--muted)}
@@ -270,7 +270,7 @@ select.in{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%
 textarea.in{resize:vertical;min-height:88px}
 .dir-chips{display:flex;flex-wrap:wrap;gap:9px}
 .dir-chips input{position:absolute;opacity:0;pointer-events:none}
-.dir-chips label{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .3s}
+.dir-chips label{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:color .25s var(--ease-out),border-color .25s var(--ease-out),background-color .25s var(--ease-out)}
 .dir-chips label:hover{border-color:rgba(201,168,106,.55);color:var(--beige)}
 .dir-chips input:checked+label{background:var(--beige);color:#241b0d;border-color:var(--beige)}
 .dir-chips input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
@@ -303,13 +303,13 @@ textarea.in{resize:vertical;min-height:88px}
 .adm-wrap{padding:120px 0 80px}
 .adm-card{background:linear-gradient(180deg,var(--graphite2),#17191d);border:1px solid var(--line);border-radius:24px;padding:28px}
 .adm-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
-.adm-tab{padding:10px 19px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:14px;transition:all .3s}
+.adm-tab{padding:10px 19px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:14px;transition:color .25s var(--ease-out),border-color .25s var(--ease-out),background-color .25s var(--ease-out)}
 .adm-tab.on{background:var(--beige);color:#241b0d;border-color:var(--beige)}
 .adm-row{border:1px solid var(--line2);border-radius:16px;padding:16px 18px;margin-bottom:12px;background:rgba(231,215,180,.03)}
 .adm-row-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .adm-row .meta{font-size:12.5px;color:var(--muted2)}
 .adm-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.mini-btn{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--beige);font-weight:700;font-size:13px;transition:all .3s}
+.mini-btn{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--beige);font-weight:700;font-size:13px;transition:color .25s var(--ease-out),border-color .25s var(--ease-out),background-color .25s var(--ease-out)}
 .mini-btn:hover{border-color:rgba(201,168,106,.6);background:rgba(231,215,180,.08)}
 .mini-btn.danger{color:#ffb9a8;border-color:rgba(220,110,90,.4)}
 .mini-btn.danger:hover{background:rgba(198,80,64,.15)}
@@ -428,6 +428,102 @@ main{position:relative;z-index:1}
 .proc-line i{display:block;height:100%;background:linear-gradient(90deg,var(--olive),var(--gold));transform:scaleX(0);transform-origin:left}
 html.motion-off #bgCanvas,html.motion-off .sec-canvas,html.motion-off .m-canvas,html.motion-off .hero-glow,html.motion-off .pv,html.motion-off .sec-glow{display:none!important}
 @media (max-width:640px){#bgCanvas{opacity:.65}}
+
+/* ===== VISUAL UPGRADE 2.0 ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
+section{position:relative}
+/* типографическая система */
+h1{font-size:clamp(42px,5.4vw,74px);letter-spacing:-.012em;line-height:1.08}
+h2{font-size:clamp(30px,3.6vw,47px);letter-spacing:-.01em}
+.sec-sub{max-width:62ch}
+.hero-sub{max-width:54ch}
+.about-text p{max-width:65ch}
+.ftext p{max-width:62ch}
+.step p{max-width:44ch}
+.eyebrow{letter-spacing:.26em}
+/* кнопки: нажатие 120 мс, стрелка — микродвижение */
+.btn{transition:transform .12s var(--ease-out),box-shadow .12s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn .arr{transition:transform .18s var(--ease-out)}
+@media(hover:hover){.btn:hover .arr{transform:translateX(4px)}}
+/* сцена 1: hero — слово-призрак, рамка-портрет, подсказка скролла */
+.hero::after{content:"ВНУТРЬ";position:absolute;right:-24px;bottom:4%;font-family:var(--serif);font-size:clamp(84px,15vw,200px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,168,106,.10);letter-spacing:.05em;pointer-events:none;user-select:none}
+.hero-photo::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border:1px solid rgba(201,168,106,.28);border-radius:26px;pointer-events:none}
+.hero-photo img{position:relative;z-index:1}
+.scroll-hint{position:absolute;left:4%;bottom:26px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;letter-spacing:.22em;text-transform:uppercase;z-index:3}
+.scroll-hint i{width:44px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);display:block;animation:shLine 2.6s var(--ease-io) infinite}
+@keyframes shLine{0%{transform:scaleX(.35);opacity:.5}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.35);opacity:.5}}
+@media(max-width:940px){.scroll-hint{display:none}}
+/* сцена 2: боли — асимметричная редакционная сетка + индексы */
+.pain{position:relative;counter-increment:painNum}
+#pains .pain-row{counter-reset:painNum;align-items:start}
+.pain::before{content:counter(painNum,decimal-leading-zero);position:absolute;top:16px;right:18px;font-family:var(--serif);font-size:14px;letter-spacing:.18em;color:rgba(216,187,138,.45)}
+.pain h3{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.005em}
+@media(min-width:1025px){
+  .pain-row{grid-template-columns:1.14fr .92fr 1.08fr .88fr 1.02fr}
+  .pain:nth-child(2){margin-top:44px}
+  .pain:nth-child(4){margin-top:64px}
+  .pain:nth-child(5){margin-top:22px}
+}
+/* сцена 3: методы — призрачные цифры, смещённая средняя карточка */
+.meth-num{font-family:var(--serif);font-size:clamp(54px,5.6vw,82px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(122,96,48,.42);position:absolute;top:14px;right:20px}
+.meth{padding-top:40px}
+.meth h3{margin-top:14px}
+@media(min-width:1025px){
+  .meth-grid{align-items:start}
+  .meth:nth-child(2){margin-top:52px}
+}
+.quote{font-size:clamp(22px,2.8vw,30px);max-width:920px}
+/* сцена 4: обо мне — подпись портрета, статистика-реестр */
+.about-photo{position:relative}
+.about-photo .arch{position:relative;z-index:1}
+#about{overflow:hidden}
+.about-photo::before{content:"";position:absolute;inset:0;transform:translate(-12px,14px);border:1px solid rgba(201,168,106,.25);border-radius:190px 190px 26px 26px;pointer-events:none}
+.about-photo::after{content:"Владимир Яковлев — психолог · гипнотерапевт · регрессолог";display:block;margin-top:18px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);text-align:center}
+.about-lead{font-size:clamp(23px,2.6vw,30px)}
+.stat-row{flex-direction:column;gap:0;margin-top:30px;border-bottom:1px solid var(--line)}
+.stat-chip{border:none;border-radius:0;border-top:1px solid var(--line);padding:15px 2px;background:none;display:flex;align-items:baseline;gap:20px}
+.stat-chip b{font-size:25px;min-width:175px}
+.stat-chip span{font-size:13.5px}
+/* сцена 5: форматы — диптих: тёмная «1:1» против светлой группы */
+.fmt{position:relative;padding:38px 32px;overflow:hidden}
+.fmt>*{position:relative;z-index:1}
+.fmt:first-child{background:radial-gradient(520px 300px at 85% -10%,rgba(201,168,106,.15),transparent 60%),linear-gradient(180deg,var(--graphite3),#17191d);border:1px solid var(--line2);color:var(--ink)}
+.fmt:first-child h3{color:var(--beige-soft)}
+.fmt:first-child li{color:#cfc9ba}
+.fmt:first-child::after{content:"1:1";position:absolute;right:14px;bottom:2px;z-index:0;font-family:var(--serif);font-size:104px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(216,187,138,.17);pointer-events:none}
+.fmt:last-child{background:linear-gradient(180deg,#f0e7d3,#e5d3ae);border:1px solid rgba(122,96,48,.28);color:#2c2517}
+.fmt:last-child h3{color:#241b0d}
+.fmt:last-child .tag{color:#8a6d35}
+.fmt:last-child li{color:#453b28}
+.fmt:last-child::after{content:"";position:absolute;right:-46px;bottom:-46px;width:180px;height:180px;border-radius:50%;border:1px dashed rgba(122,96,48,.4);pointer-events:none;z-index:0}
+.fmt .btn,.fmt .btn-ghost{min-height:52px}
+.fmt:last-child .btn-ghost{border-color:rgba(90,72,34,.5);color:#2c2517}
+/* сцена 6: отзывы — редакторская лента */
+.rev-card{padding:30px 26px 18px}
+.rev-rail .rev-thumb{border-radius:14px}
+.rev-rail .rev-thumb:first-child{flex-basis:344px}
+.rev-cap{border-top:1px solid var(--line2);padding-top:14px}
+@media(min-width:1025px){
+  .rev-rail{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+}
+/* сцена 7: процесс — контурные цифры, чередование высоты */
+.step{position:relative;padding-top:10px}
+.step-num{font-family:var(--serif);font-size:56px;line-height:1;width:auto;height:auto;color:transparent;-webkit-text-stroke:1px rgba(216,187,138,.5);background:none;border:none}
+.step-note{max-width:68ch;margin-left:auto;margin-right:auto;text-align:center}
+@media(min-width:1025px){.step:nth-child(even){transform:translateY(18px)}}
+/* сцена 8: финал — рассвет */
+.final::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:radial-gradient(720px 330px at 50% 118%,rgba(216,187,138,.15),transparent 65%);pointer-events:none}
+.final h2{font-size:clamp(34px,4.4vw,58px)}
+.final .btn{padding:19px 38px;font-size:16.5px}
+.final-ring{box-shadow:0 0 0 26px rgba(201,168,106,.05),0 0 0 52px rgba(201,168,106,.03)}
+/* hover только на устройствах с настоящим hover; тач-цели ≥44px */
+@media(hover:none){.pain:hover,.meth:hover{transform:none!important}}
+@media(max-width:640px){
+  .p-toggle,.p-discuss{display:flex;align-items:center;min-height:44px}
+  .btn,.btn-ghost{min-height:48px}
+  .stat-chip b{min-width:0}
+}
 </style>
 </head>
 <body><canvas id="bgCanvas" aria-hidden="true"></canvas>
@@ -459,6 +555,7 @@ html.motion-off #bgCanvas,html.motion-off .sec-canvas,html.motion-off .m-canvas,
 <main id="homeView">
   <!-- ГЛАВНАЯ -->
   <div class="hero" id="top">
+    <a class="scroll-hint" href="#pains" data-scroll="pains"><span>Листайте вниз</span><i></i></a>
     <div class="hero-ring" aria-hidden="true"></div><div class="hero-ring2" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-grid">
