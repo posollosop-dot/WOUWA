@@ -1,4 +1,4 @@
-const CACHE = 'vladimir-yakovlev-v1';
+const CACHE = 'vladimir-yakovlev-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
